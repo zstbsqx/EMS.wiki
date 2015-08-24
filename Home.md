@@ -148,7 +148,14 @@ content-type均为application/json
  ```json
     {
         "code": 0,
-        "desc": "ok"
+        "desc": "ok",
+        "result": {
+            "email": "@",
+            "user_id": 1,
+            "name": "zstbsqx",
+            "real_name":"程季",
+            "group": "default"
+        }
     }
  ```
  
