@@ -28,6 +28,7 @@
 |event_desc|varchar(140)|事件描述||
 |gmt_create|date|创建时间||
 |event_status|int|状态:0(新建),1(已确认),2(已删除)||
+|group|varchar(45)|||
 
 
 - 借记关系表格
