@@ -13,7 +13,7 @@
 | user_id | int |用户id |主键,自增|
 | name | varchar(20) | 用户名，登录使用 | |
 | real_name | varchar(20) | 真实姓名 | |
-| password | char(32) | 密码 | 6-20位可打印acsii字符，保存md5码 |
+| password | char(32) | 密码 | 密码的32位md5码 |
 | email | varchar(320) | 邮箱地址 | 备用|
 | group | varchar(20) | 组群 | 备用,目前所有用户的组群都为default |
 
@@ -23,9 +23,9 @@
 | 名称 | 类型 | 说明 |备注|
 | --- | --- | --- | --- |
 |event_id| int|事件id|主键,自增|
-|creator_id|int|创建人id||
+|creator_id|int|创建人id|foreign key|
 |creator|varchar(20)|创建人真实姓名||
-|event_desc|varchar(40)|事件描述||
+|event_desc|varchar(140)|事件描述||
 |gmt_create|date|创建时间||
 |event_status|int|状态:0(新建),1(已确认),2(已删除)||
 
@@ -36,9 +36,9 @@
 | --- | --- | --- | --- |
 |lending_id| int|借记关系id|主键,自增|
 |value|int|金钱，单位：元||
-|from_user_id|int|出借方id||
+|from_user_id|int|出借方id|foreign key|
 |from_user|varchar(20)|出借方真实姓名||
-|to_user_id|int|出借方id||
+|to_user_id|int|出借方id|foreign key|
 |to_user|varchar(20)|入借方真实姓名||
 |event_id|int|事件id||
 |gmt_create|date|创建时间||
@@ -128,6 +128,7 @@ content-type均为application/json
 
  ```json
     {
+        "id": 1,
         "code": 0,
         "desc": "ok"
     }
@@ -181,7 +182,7 @@ content-type均为application/json
         "result":[
             {
                 "event_id":10834,
-                 "create_id":1,
+                "create_id":1,
                 "creator": "周琳钧",
                 "event_desc": "电影《捉妖记》",
                 "gmt_create": "2015-08-12 20:26:31",
@@ -189,7 +190,7 @@ content-type均为application/json
             },
             {
                 "event_id":10824,
-                 "create_id":1,
+                "create_id":1,
                 "creator": "罗富文",
                 "event_desc": "豪尚豪牛排",
                 "gmt_create": "2015-08-12 20:26:31",
@@ -197,7 +198,7 @@ content-type均为application/json
             },
             {
                 "event_id":834,
-                 "create_id":1,
+                "create_id":1,
                 "creator": "程季",
                 "event_desc": "日本回转寿司",
                 "gmt_create": "2015-08-12 20:26:31",
@@ -314,6 +315,40 @@ content-type均为application/json
                 "event_id": 10834,
                 "gmt_create": "2015-08-12 20:26:31"
         },
+    }
+```
+
+#### 查询个人借记
+- GET: /lending/list
+- args
+
+ |参数|说明|备注|
+ |----|----|----|
+ |lending_id|参与借记的用户，可以为1个或2个，用逗号分隔|必选|
+- return
+
+ ```json
+    {
+        "code": 0,
+        "desc": "ok",
+        "result":[{
+                "lending_id": 3,
+                "lending_status": 0,
+                "value": "67",
+                "from_user": "周琳钧",
+                "to_user": "罗富文",
+                "event_id": 10834,
+                "gmt_create": "2015-08-12 20:26:31"
+        },
+        {
+                "lending_id": 4,
+                "lending_status": 0,
+                "value": "32",
+                "from_user": "罗富文",
+                "to_user": "周琳钧",
+                "event_id": 10835,
+                "gmt_create": "2015-08-13 13:56:31"
+        }]
     }
 ```
 
