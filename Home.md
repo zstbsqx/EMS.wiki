@@ -57,7 +57,7 @@ content-type均为application/json
 
  |参数|说明|备注|
  |---|----|----|
- |id |用户id|必选|
+ |user_id |用户id|必选|
 - return
  
  ```json
