@@ -319,7 +319,7 @@ content-type均为application/json
 ```
 
 #### 查询个人借记
-- GET: /lending/list
+- GET: /lending/users
 - args
 
  |参数|说明|备注|
